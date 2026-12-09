@@ -1,0 +1,286 @@
+:root {
+  --gold: #fbbf24;
+  --gold-dark: #b45309;
+  --envelope: #991b1b; /* Красивый бордовый/красный */
+  --envelope-dark: #7f1d1d;
+  --text: #1e293b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Georgia', serif;
+  overflow: hidden;
+  position: relative;
+  background-color: #0f172a;
+}
+
+/* --- Фон --- */
+.bg-image {
+  position: absolute;
+  inset: -20px;
+  background-image: url('back/bg.jpg'); /* Путь к фоновому фото */
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px) brightness(0.6);
+  z-index: -2;
+}
+
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.8) 100%);
+  z-index: -1;
+}
+
+/* --- Кнопка звука --- */
+.mute-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 100;
+  backdrop-filter: blur(5px);
+  transition: transform 0.2s, background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mute-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* --- Снег --- */
+.snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.snowflake {
+  position: absolute;
+  top: -10px;
+  color: #fff;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+  100% { transform: translate3d(var(--drift, 0px), 110vh, 0) rotate(360deg); }
+}
+
+/* --- Обертка и Конверт --- */
+.wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.envelope-wrapper {
+  position: relative;
+  cursor: pointer;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.envelope-wrapper.open {
+  opacity: 0;
+  transform: translateY(100px) scale(0.8);
+  pointer-events: none;
+}
+
+.envelope {
+  position: relative;
+  width: 340px;
+  height: 240px;
+  background: var(--envelope);
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease;
+}
+
+.envelope-wrapper:not(.open):hover .envelope {
+  transform: translateY(-5px) scale(1.02);
+}
+
+/* Клапан конверта */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 170px solid transparent;
+  border-right: 170px solid transparent;
+  border-top: 120px solid var(--gold);
+  transform-origin: top;
+  z-index: 4;
+}
+
+/* Печать */
+.seal {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  background: var(--gold-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  z-index: 5;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  transition: opacity 0.3s;
+}
+
+.envelope-wrapper.open .seal {
+  opacity: 0;
+}
+
+/* Карман конверта */
+.pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--envelope) 50%, var(--envelope-dark) 50%);
+  clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 8px;
+  z-index: 3;
+}
+
+/* --- Письмо --- */
+.letter {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 90%;
+  max-width: 500px;
+  max-height: 85vh;
+  background: #fdfbf7;
+  border-radius: 12px;
+  padding: 35px 25px;
+  color: var(--text);
+  z-index: 10;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+  overflow-y: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+}
+
+/* Класс, который добавляет JS для показа письма */
+.letter.open {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+
+/* Стили текста */
+.letter h1 {
+  font-size: 2rem;
+  text-align: center;
+  color: var(--envelope);
+  margin-top: 0;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.letter p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.signature {
+  text-align: center;
+  font-style: italic;
+  font-size: 1.2rem;
+  margin-top: 25px;
+  color: #64748b;
+  font-weight: bold;
+}
+
+/* Фотография Полароид */
+.polaroid {
+  background: #fff;
+  padding: 10px 10px 30px 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  transform: rotate(-3deg);
+  margin: 0 auto 25px;
+  width: 80%;
+  max-width: 250px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 2px;
+  background: #e2e8f0; /* фон, пока грузится фото */
+}
+
+.polaroid span {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  color: #64748b;
+  font-size: 1rem;
+  display: block;
+  margin-top: 10px;
+}
+
+/* Подсказка */
+.hint {
+  color: #e2e8f0;
+  margin-top: 40px;
+  font-family: system-ui, sans-serif;
+  font-size: 1.1rem;
+  animation: pulse 2s infinite;
+  transition: opacity 0.3s;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* Адаптив для телефонов */
+@media (max-width: 480px) {
+  .envelope { width: 280px; height: 190px; }
+  .flap {
+    border-left-width: 140px;
+    border-right-width: 140px;
+    border-top-width: 100px;
+  }
+  .seal { top: 80px; }
+  
+  .letter { padding: 25px 15px; }
+  .letter h1 { font-size: 1.6rem; }
+  .letter p, .signature { font-size: 1.1rem; }
+  .polaroid img { height: 150px; }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>С Новым годом!</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- Фоновая музыка (замени ссылку на свой music.mp3 в будущем) -->
+  <audio id="bg-music" loop>
+    <source src="back/Натали - Новогодние игрушки (hitmo.net).mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Кнопка звука -->
+  <button id="mute-btn" class="mute-btn" title="Выключить/включить музыку">🔇</button>
+
+  <!-- Фоновое фото с блюром -->
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- Снег -->
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <!-- Основной контент -->
+  <main class="wrapper">
+    
+    <!-- Конверт -->
+    <div class="envelope-wrapper" id="envelope-wrapper">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="seal">❄️</div>
+      </div>
+    </div>
+    
+    <p class="hint" id="hint">Нажми на конверт, чтобы открыть 🎄</p>
+
+    <!-- Письмо (появляется при клике) -->
+    <div class="letter" id="letter">
+      <h1>С Новым годом!</h1>
+      
+      <!-- Фотография в стиле Полароид -->
+      <div class="polaroid">
+        <span>С любовью ❤️</span>
+      </div>
+
+      <p>Дорогие мои, поздравляю вас с самым волшебным праздником в году!</p>
+      <p>Спасибо вам за вашу любовь, поддержку и за то, что вы всегда рядом. Пусть наступающий год принесёт вам крепкое здоровье, радость и исполнение самых заветных желаний.</p>
+      <p>Я вас очень люблю!</p>
+      <div class="signature">Ваш любимый, сильный, хороший, умный и вообще самый самый Рома</div>
+    </div>
+
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
